@@ -11,6 +11,8 @@ All notable BCX changes will be documented here.
   `3,373` bytes.
 - Add exact-length and off-by-one rejection tests for ML-DSA-65 and hybrid
   signatures.
+- Update the pinned CI `cargo-deny` tool to `0.20.2`.
+- Update the pinned CI `actions/checkout` action to `v7.0.1`.
 - Move `bcx-crypto` and root `bcx` to package version `0.5.1`; unchanged
   foundation crates remain at `0.5.0`.
 

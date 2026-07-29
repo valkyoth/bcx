@@ -14,6 +14,8 @@ length so conformant signatures are not rejected before provider dispatch.
 - Change hybrid Ed25519 plus ML-DSA-65 signature length from `3,357` bytes to
   `3,373` bytes.
 - Document the FIPS 204 and RFC 9964 basis in the crypto envelope comments.
+- Update the pinned CI `cargo-deny` tool to `0.20.2`.
+- Update the pinned CI `actions/checkout` action to `v7.0.1`.
 - Move `bcx-crypto` to package version `0.5.1`.
 - Move root `bcx` to package version `0.5.1` because its local `bcx-crypto`
   dependency pin changed.

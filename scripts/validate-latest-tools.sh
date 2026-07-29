@@ -87,7 +87,7 @@ check_checkout_action() {
 }
 
 check_toolchain_doc_mentions() {
-    if ! grep -Eq 'cargo-deny 0\.20\.0' "$toolchain_doc"; then
+    if ! grep -Eq 'cargo-deny 0\.20\.2' "$toolchain_doc"; then
         echo "toolchain policy does not mention pinned cargo-deny version" >&2
         exit 1
     fi
@@ -95,7 +95,7 @@ check_toolchain_doc_mentions() {
         echo "toolchain policy does not mention pinned cargo-audit version" >&2
         exit 1
     fi
-    if ! grep -Eq 'actions/checkout v7\.0\.0' "$toolchain_doc"; then
+    if ! grep -Eq 'actions/checkout v7\.0\.1' "$toolchain_doc"; then
         echo "toolchain policy does not mention pinned actions/checkout version" >&2
         exit 1
     fi
