@@ -4,6 +4,16 @@ All notable BCX changes will be documented here.
 
 ## Unreleased
 
+## 0.5.1 - Unreleased
+
+- Correct ML-DSA-65 signature length from `3,293` bytes to `3,309` bytes.
+- Correct hybrid Ed25519 plus ML-DSA-65 signature length from `3,357` bytes to
+  `3,373` bytes.
+- Add exact-length and off-by-one rejection tests for ML-DSA-65 and hybrid
+  signatures.
+- Move `bcx-crypto` and root `bcx` to package version `0.5.1`; unchanged
+  foundation crates remain at `0.5.0`.
+
 ## 0.5.0 - Unreleased
 
 - Add no-std `CausalEdge`, `CausalEdgeSet`, `CausalEdgeSetParts`,

@@ -44,6 +44,85 @@ mod tests {
     }
 
     #[test]
+    fn ml_dsa_65_signature_length_matches_standard() -> Result<(), VerificationError> {
+        assert_eq!(SignatureAlgorithm::ML_DSA_65_SIGNATURE_LEN, 3_309);
+        assert_eq!(SignatureAlgorithm::MlDsa65.expected_signature_len(), 3_309);
+
+        let signature = [7; SignatureAlgorithm::ML_DSA_65_SIGNATURE_LEN];
+        let envelope = SignatureEnvelope::new(
+            Digest::new([1; Digest::LEN]),
+            SignatureAlgorithm::MlDsa65,
+            &signature,
+            WireLimits::UNSAFE_DEVELOPMENT_DO_NOT_USE_IN_PRODUCTION,
+        )?;
+
+        assert_eq!(envelope.signature().len(), 3_309);
+        Ok(())
+    }
+
+    #[test]
+    fn ml_dsa_65_off_by_one_lengths_are_rejected() {
+        let too_short = [7; SignatureAlgorithm::ML_DSA_65_SIGNATURE_LEN - 1];
+        let too_long = [7; SignatureAlgorithm::ML_DSA_65_SIGNATURE_LEN + 1];
+
+        assert_eq!(
+            SignatureEnvelope::new(
+                Digest::new([1; Digest::LEN]),
+                SignatureAlgorithm::MlDsa65,
+                &too_short,
+                WireLimits::UNSAFE_DEVELOPMENT_DO_NOT_USE_IN_PRODUCTION,
+            ),
+            Err(VerificationError::InvalidSignature)
+        );
+        assert_eq!(
+            SignatureEnvelope::new(
+                Digest::new([1; Digest::LEN]),
+                SignatureAlgorithm::MlDsa65,
+                &too_long,
+                WireLimits::UNSAFE_DEVELOPMENT_DO_NOT_USE_IN_PRODUCTION,
+            ),
+            Err(VerificationError::InvalidSignature)
+        );
+    }
+
+    #[test]
+    fn hybrid_ed25519_ml_dsa_65_signature_length_matches_components() {
+        assert_eq!(
+            SignatureAlgorithm::HYBRID_ED25519_ML_DSA_65_SIGNATURE_LEN,
+            3_373
+        );
+        assert_eq!(
+            SignatureAlgorithm::HybridEd25519MlDsa65.expected_signature_len(),
+            3_373
+        );
+    }
+
+    #[test]
+    fn hybrid_ed25519_ml_dsa_65_off_by_one_lengths_are_rejected() {
+        let too_short = [7; SignatureAlgorithm::HYBRID_ED25519_ML_DSA_65_SIGNATURE_LEN - 1];
+        let too_long = [7; SignatureAlgorithm::HYBRID_ED25519_ML_DSA_65_SIGNATURE_LEN + 1];
+
+        assert_eq!(
+            SignatureEnvelope::new(
+                Digest::new([1; Digest::LEN]),
+                SignatureAlgorithm::HybridEd25519MlDsa65,
+                &too_short,
+                WireLimits::UNSAFE_DEVELOPMENT_DO_NOT_USE_IN_PRODUCTION,
+            ),
+            Err(VerificationError::InvalidSignature)
+        );
+        assert_eq!(
+            SignatureEnvelope::new(
+                Digest::new([1; Digest::LEN]),
+                SignatureAlgorithm::HybridEd25519MlDsa65,
+                &too_long,
+                WireLimits::UNSAFE_DEVELOPMENT_DO_NOT_USE_IN_PRODUCTION,
+            ),
+            Err(VerificationError::InvalidSignature)
+        );
+    }
+
+    #[test]
     fn hybrid_signature_split_uses_documented_layout() {
         let signature = [5; SignatureAlgorithm::HYBRID_ED25519_ML_DSA_65_SIGNATURE_LEN];
         let split = SignatureAlgorithm::HybridEd25519MlDsa65.split_hybrid(&signature);

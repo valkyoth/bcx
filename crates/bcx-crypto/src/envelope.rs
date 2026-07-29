@@ -14,7 +14,7 @@ pub enum SignatureAlgorithm {
     SlhDsaSha2_128s,
     /// Hybrid Ed25519 plus ML-DSA-65 signature envelope.
     ///
-    /// Canonical layout is `[ed25519: 64 bytes][ml-dsa-65: 3293 bytes]`.
+    /// Canonical layout is `[ed25519: 64 bytes][ml-dsa-65: 3309 bytes]`.
     /// Verifiers must verify both components before returning `Ok`.
     HybridEd25519MlDsa65,
 }
@@ -22,8 +22,8 @@ pub enum SignatureAlgorithm {
 impl SignatureAlgorithm {
     /// Ed25519 signature byte length.
     pub const ED25519_SIGNATURE_LEN: usize = 64;
-    /// ML-DSA-65 signature byte length.
-    pub const ML_DSA_65_SIGNATURE_LEN: usize = 3_293;
+    /// ML-DSA-65 signature byte length from FIPS 204 and RFC 9964.
+    pub const ML_DSA_65_SIGNATURE_LEN: usize = 3_309;
     /// SLH-DSA-SHA2-128s signature byte length.
     pub const SLH_DSA_SHA2_128S_SIGNATURE_LEN: usize = 7_856;
     /// Hybrid Ed25519 plus ML-DSA-65 signature byte length.
@@ -43,7 +43,7 @@ impl SignatureAlgorithm {
 
     /// Splits a hybrid signature into Ed25519 and ML-DSA-65 components.
     ///
-    /// Layout: `[ed25519: 64 bytes][ml-dsa-65: 3293 bytes]`. Verifiers for
+    /// Layout: `[ed25519: 64 bytes][ml-dsa-65: 3309 bytes]`. Verifiers for
     /// `HybridEd25519MlDsa65` must verify both returned components.
     #[must_use]
     pub fn split_hybrid(self, signature: &[u8]) -> Option<(&[u8], &[u8])> {
