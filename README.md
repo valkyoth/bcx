@@ -116,7 +116,7 @@ Compatibility evidence:
 
 ```toml
 [dependencies]
-bcx = "0.5.0"
+bcx = "0.5.1"
 ```
 
 Default builds are `no_std`.
@@ -125,14 +125,14 @@ For heap-enabled future APIs and dependent crate `alloc` surfaces:
 
 ```toml
 [dependencies]
-bcx = { version = "0.5.0", features = ["alloc"] }
+bcx = { version = "0.5.1", features = ["alloc"] }
 ```
 
 For `std` applications:
 
 ```toml
 [dependencies]
-bcx = { version = "0.5.0", features = ["std"] }
+bcx = { version = "0.5.1", features = ["std"] }
 ```
 
 ## Features

@@ -14,7 +14,7 @@ All notable BCX changes will be documented here.
 - Move `bcx-crypto` and root `bcx` to package version `0.5.1`; unchanged
   foundation crates remain at `0.5.0`.
 
-## 0.5.0 - Unreleased
+## 0.5.0 - 2026-07-09
 
 - Add no-std `CausalEdge`, `CausalEdgeSet`, `CausalEdgeSetParts`,
   `ParentStatus`, `CausalCycleGuard`, and `NoKnownCycles`.
